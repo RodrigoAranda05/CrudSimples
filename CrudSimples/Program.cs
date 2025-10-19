@@ -17,8 +17,9 @@ namespace SistemaCadastro
                 Console.WriteLine("SISTEMA DE CADASTRO");
                 Console.WriteLine("1 = Cadastrar usuário");
                 Console.WriteLine("2 = Listar usuários");
-                Console.WriteLine("3 - Atualizar usuário");
-                Console.WriteLine("4 - Sair");
+                Console.WriteLine("3 = Atualizar usuário");
+                Console.WriteLine("4 = Remover usuário");
+                Console.WriteLine("5 = Sair");
                 string opcao = Console.ReadLine();
 
                 switch (opcao)
@@ -26,7 +27,8 @@ namespace SistemaCadastro
                     case "1": CadastrarUsuario(); break;
                     case "2": ListarUsuarios(); break;
                     case "3": AtualizarUsuario(); break;
-                    case "4": return;
+                    case "4": RemoverUsuario(); break;
+                    case "5": return;
                     default:
                         Console.WriteLine("Opção inválida!");
                         Console.ReadKey();
@@ -120,6 +122,41 @@ namespace SistemaCadastro
 
                     usuario.Email = email;
                     Console.WriteLine("Usuário atualizado com sucesso!");
+                }
+                else
+                {
+                    Console.WriteLine("Usuário não encontrado!");
+                }
+            }
+            else
+            {
+                Console.WriteLine("ID inválido!");
+            }
+
+            Console.ReadKey();
+        }
+
+        static void RemoverUsuario()
+        {
+            Console.Clear();
+            Console.WriteLine("REMOVER USUÁRIO");
+
+            if (usuarios.Count == 0)
+            {
+                Console.WriteLine("Nenhum usuário cadastrado");
+                Console.ReadKey();
+                return;
+            }
+
+            ListarUsuarios();
+            Console.Write("\nDigite o ID do usuário para remover: ");
+            if (int.TryParse(Console.ReadLine(), out int id))
+            {
+                var usuario = usuarios.FirstOrDefault(u => u.Id == id);
+                if (usuario != null)
+                {
+                    usuarios.Remove(usuario);
+                    Console.WriteLine("Usuário removido com sucesso!");
                 }
                 else
                 {
